@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+# Pemrograman-Web-Kelompok-2-Projek-UAS
+
+>>>>>>> 4a27cd72c1d93c044e6b604b84f672f2bc39a87e
 # Dashboard Cuaca Banyumas & Sekitarnya
 
 Dashboard interaktif untuk memantau kondisi cuaca dan prakiraan di Kabupaten
@@ -96,7 +101,11 @@ oleh `app.py`.
 
 Isi nama dan NIM anggota kelompok sebelum pengumpulan:
 
+<<<<<<< HEAD
 - Anggota 1 — Nama / NIM
+=======
+- Yudhistira Dwiki Saputra / K1D025048
+>>>>>>> 4a27cd72c1d93c044e6b604b84f672f2bc39a87e
 - Anggota 2 — Nama / NIM
 - Anggota 3 — Nama / NIM
 - Anggota 4 — Nama / NIM
