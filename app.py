@@ -593,27 +593,103 @@ if pilihan_jenis != "Semua (14 Hari)":
     ]
 
 # ==========================================
-# 4. HEADER & 4 KARTU KPI REAL-TIME SAAT INI
+# 4. RINGKASAN CUACA SAAT INI
 # ==========================================
 st.markdown(
     '<div class="weather-eyebrow">Pemantauan cuaca • Banyumas Raya</div>'
     '<h1 class="weather-heading">Cuaca Banyumas &amp; Sekitarnya</h1>'
     '<div class="weather-description">'
-    "Pantau kondisi terkini dan prakiraan per kecamatan dari satu dashboard."
+    "Kondisi terkini dan prakiraan cuaca untuk wilayah pilihanmu."
     "</div>",
     unsafe_allow_html=True,
 )
 st.caption(
     f"Area aktif: **{pilihan_kabupaten}** · **{pilihan_wilayah}** · "
-    f"{len(pilihan_kecamatan)} kecamatan · Data diperbarui {waktu_tarik}. "
-    "KPI menampilkan rata-rata kecamatan terpilih."
+    f"{len(pilihan_kecamatan)} kecamatan · Diperbarui {waktu_tarik}"
+)
+
+suhu_now = df_curr_filtered["suhu_sekarang"].mean()
+suhu_min_now = df_curr_filtered["suhu_sekarang"].min()
+suhu_max_now = df_curr_filtered["suhu_sekarang"].max()
+hujan_now = df_curr_filtered["hujan_sekarang"].mean()
+kec_hujan = int((df_curr_filtered["hujan_sekarang"] > 0).sum())
+lembap_now = df_curr_filtered["kelembapan_sekarang"].mean()
+angin_now = df_curr_filtered["angin_sekarang"].mean()
+angin_max_now = df_curr_filtered["angin_sekarang"].max()
+lokasi_aktif = (
+    pilihan_kecamatan[0]
+    if len(pilihan_kecamatan) == 1
+    else f"{len(pilihan_kecamatan)} kecamatan terpilih"
 )
 
 st.markdown(
-    '<div class="weather-section-label">'
-    "Kondisi saat ini · rata-rata area aktif</div>",
+    '<div class="weather-section-label">Kondisi saat ini</div>',
     unsafe_allow_html=True,
 )
+col_weather, col_highlights = st.columns([1.05, 1.65], gap="medium")
+
+with col_weather:
+    st.markdown(
+        '<div class="weather-hero">'
+        '<div class="weather-hero-top">'
+        '<span class="weather-hero-label">CUACA SEKARANG</span>'
+        '<span class="weather-live-pill">● LIVE</span>'
+        "</div>"
+        f'<div class="weather-hero-location">{lokasi_aktif}</div>'
+        f'<div class="weather-hero-temperature">{suhu_now:.1f}'
+        '<span>°C</span></div>'
+        '<div class="weather-hero-description">'
+        f"Rata-rata suhu · {suhu_min_now:.1f}° – {suhu_max_now:.1f}°"
+        "</div>"
+        '<div class="weather-hero-footer">'
+        f'<span>🌧️ Hujan {hujan_now:.1f} mm</span>'
+        f"<span>{waktu_tarik}</span>"
+        "</div>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+with col_highlights:
+    st.markdown(
+        '<div class="weather-section-label weather-highlights-title">'
+        "Ringkasan hari ini</div>",
+        unsafe_allow_html=True,
+    )
+    highlight_row_1 = st.columns(2)
+    with highlight_row_1[0]:
+        st.metric(
+            label="🍃 Kecepatan angin",
+            value=f"{angin_now:.1f} km/h",
+            delta=f"Maks. {angin_max_now:.1f} km/h",
+            delta_color="off",
+        )
+    with highlight_row_1[1]:
+        st.metric(
+            label="💧 Kelembapan",
+            value=f"{lembap_now:.0f}%",
+            delta="Rata-rata area",
+            delta_color="off",
+        )
+
+    highlight_row_2 = st.columns(2)
+    with highlight_row_2[0]:
+        st.metric(
+            label="🌧️ Curah hujan",
+            value=f"{hujan_now:.1f} mm",
+            delta=(
+                f"{kec_hujan} kecamatan terukur hujan"
+                if kec_hujan
+                else "Belum ada hujan terukur"
+            ),
+            delta_color="off",
+        )
+    with highlight_row_2[1]:
+        st.metric(
+            label="📍 Wilayah dipantau",
+            value=f"{len(df_curr_filtered)}",
+            delta="Kecamatan aktif",
+            delta_color="off",
+        )
 
 df_unsoed = df_curr_filtered[
     df_curr_filtered["kecamatan"] == "Purwokerto Utara"
@@ -668,53 +744,6 @@ st.markdown(
     "</div>",
     unsafe_allow_html=True,
 )
-
-kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-
-with kpi1:
-    suhu_now = df_curr_filtered["suhu_sekarang"].mean()
-    suhu_min_now = df_curr_filtered["suhu_sekarang"].min()
-    suhu_max_now = df_curr_filtered["suhu_sekarang"].max()
-    st.metric(
-        label="🌡️ Suhu Rata-rata",
-        value=f"{suhu_now:.1f} °C",
-        delta=f"{suhu_min_now:.1f}°–{suhu_max_now:.1f}°C",
-        delta_color="off",
-    )
-
-with kpi2:
-    hujan_now = df_curr_filtered["hujan_sekarang"].mean()
-    kec_hujan = (df_curr_filtered["hujan_sekarang"] > 0).sum()
-    status_hujan = (
-        f"{kec_hujan} kec. hujan"
-        if kec_hujan > 0
-        else "Tidak hujan"
-    )
-    st.metric(
-        label="🌧️ Curah Hujan",
-        value=f"{hujan_now:.1f} mm",
-        delta=status_hujan,
-        delta_color="off",
-    )
-
-with kpi3:
-    lembap_now = df_curr_filtered["kelembapan_sekarang"].mean()
-    st.metric(
-        label="💧 Kelembapan",
-        value=f"{lembap_now:.0f} %",
-        delta="Data aktual",
-        delta_color="off",
-    )
-
-with kpi4:
-    angin_now = df_curr_filtered["angin_sekarang"].mean()
-    angin_max_now = df_curr_filtered["angin_sekarang"].max()
-    st.metric(
-        label="🍃 Kecepatan Angin",
-        value=f"{angin_now:.1f} km/h",
-        delta=f"Maks. {angin_max_now:.1f} km/h",
-        delta_color="off",
-    )
 
 st.markdown("---")
 
@@ -905,7 +934,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 # ==========================================
-col_kiri, col_kanan = st.container(), st.container()
+col_kiri, col_kanan = st.columns([1.35, 1], gap="medium")
 
 with col_kiri:
     st.subheader("🗺️ Peta Cuaca Interaktif")
