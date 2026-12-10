@@ -98,7 +98,7 @@ Isi nama dan NIM anggota kelompok sebelum pengumpulan:
 
 - Anggota 1 — Ghaitsa Kamiilia Al Muthi'ah / K1D025046
 - Anggota 2 — Yudhistira Dwiki Saputra / K1D025048
-- Anggota 3 — Athar Fikri Kamaludin / K1D025050Arrohmansyah Al Hakim / K1D025073
+- Anggota 3 — Athar Fikri Kamaludin / K1D025050
 - Anggota 4 — Arrohmansyah Al Hakim / K1D025073
 
 ## Referensi
